@@ -1,12 +1,13 @@
 // The page: each part is its own module; this file starts them and runs the navigation.
 import { $, $$ } from "./common.js";
 import { initHero } from "./hero.js";
-import { initStill } from "./still.js";
+import { initRoles } from "./roles.js";
 import { initPlay } from "./play.js";
 import { initRules } from "./rules.js";
 import { initResults } from "./results.js";
 import { initExplorer } from "./explorer.js";
 import { initBench } from "./bench.js";
+import { initReveals } from "./motion.js";
 
 const nav = $("nav.bar");
 const links = $$("nav.bar .links a");
@@ -17,11 +18,12 @@ const obs = new IntersectionObserver((entries) => {
 for (const a of links) { const s = $(a.getAttribute("href")); if (s) obs.observe(s); }
 
 const run = (name, f) => { try { const r = f(); if (r?.catch) r.catch((e) => console.warn(name, e)); return r; } catch (e) { console.warn(name, e); } };
+run("reveals", initReveals);
 run("hero", initHero);
-run("still", initStill);
+const openEpisode = run("explorer", initExplorer) || (() => {});
+run("roles", () => initRoles((id) => openEpisode(id)));
 run("play", initPlay);
 run("rules", initRules);
-const openEpisode = run("explorer", initExplorer) || (() => {});
 run("results", () => initResults((id) => openEpisode(id)));
 run("bench", initBench);
 

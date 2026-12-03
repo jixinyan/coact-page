@@ -12,7 +12,17 @@
 "tokens": 727474,
 "area": "P1",
 "has_3d": true,
-"n_events": 34
+"n_events": 34,
+"first_seen": {
+"who": "manipulator",
+"t": 25.512
+},
+"pictures": {
+"perception": 45,
+"manipulator": 47
+},
+"refusals": 0,
+"handovers": 0
 },
 {
 "id": "T03_choose_by_marking.in_drawer_box_easy_s3000",
@@ -27,7 +37,17 @@
 "tokens": 574234,
 "area": "P1",
 "has_3d": true,
-"n_events": 35
+"n_events": 35,
+"first_seen": {
+"who": "manipulator",
+"t": 23.244
+},
+"pictures": {
+"perception": 36,
+"manipulator": 36
+},
+"refusals": 0,
+"handovers": 0
 },
 {
 "id": "T03_choose_by_marking.in_drawer_plate_easy_s2000",
@@ -42,7 +62,17 @@
 "tokens": 1303979,
 "area": "P1",
 "has_3d": true,
-"n_events": 59
+"n_events": 59,
+"first_seen": {
+"who": "manipulator",
+"t": 24.608
+},
+"pictures": {
+"perception": 82,
+"manipulator": 67
+},
+"refusals": 0,
+"handovers": 0
 },
 {
 "id": "T11_fetch_from_closed.drawer_box_far_easy_s11000",
@@ -57,7 +87,17 @@
 "tokens": 907679,
 "area": "P2",
 "has_3d": true,
-"n_events": 55
+"n_events": 55,
+"first_seen": {
+"who": "perception",
+"t": 302.384
+},
+"pictures": {
+"perception": 45,
+"manipulator": 40
+},
+"refusals": 1,
+"handovers": 4
 },
 {
 "id": "T11_fetch_from_closed.drawer_coaster_easy_s8000",
@@ -72,7 +112,17 @@
 "tokens": 1455289,
 "area": "P2",
 "has_3d": true,
-"n_events": 72
+"n_events": 72,
+"first_seen": {
+"who": "manipulator",
+"t": 227.976
+},
+"pictures": {
+"perception": 77,
+"manipulator": 60
+},
+"refusals": 0,
+"handovers": 5
 },
 {
 "id": "T11_fetch_from_closed.drawer_plate_easy_s6000",
@@ -87,7 +137,17 @@
 "tokens": 976975,
 "area": "P2",
 "has_3d": true,
-"n_events": 50
+"n_events": 50,
+"first_seen": {
+"who": "manipulator",
+"t": 289.572
+},
+"pictures": {
+"perception": 55,
+"manipulator": 36
+},
+"refusals": 2,
+"handovers": 3
 },
 {
 "id": "T32_retrieve_after_disturbance.tray_box_easy_s3000",
@@ -102,7 +162,14 @@
 "tokens": 689224,
 "area": "P4",
 "has_3d": true,
-"n_events": 44
+"n_events": 44,
+"first_seen": null,
+"pictures": {
+"perception": 33,
+"manipulator": 34
+},
+"refusals": 0,
+"handovers": 2
 },
 {
 "id": "T32_retrieve_after_disturbance.tray_coaster_easy_s0",
@@ -117,7 +184,14 @@
 "tokens": 157028,
 "area": "P4",
 "has_3d": true,
-"n_events": 17
+"n_events": 17,
+"first_seen": null,
+"pictures": {
+"perception": 15,
+"manipulator": 13
+},
+"refusals": 0,
+"handovers": 0
 },
 {
 "id": "T32_retrieve_after_disturbance.tray_plate_easy_s3000",
@@ -132,7 +206,14 @@
 "tokens": 288857,
 "area": "P4",
 "has_3d": true,
-"n_events": 26
+"n_events": 26,
+"first_seen": null,
+"pictures": {
+"perception": 15,
+"manipulator": 24
+},
+"refusals": 0,
+"handovers": 2
 },
 {
 "id": "T39_track_covered.swaps_six_basket_easy_s20000",
@@ -147,7 +228,14 @@
 "tokens": 830076,
 "area": "P5",
 "has_3d": false,
-"n_events": 49
+"n_events": 49,
+"first_seen": null,
+"pictures": {
+"perception": 105,
+"manipulator": 34
+},
+"refusals": 0,
+"handovers": 6
 },
 {
 "id": "T39_track_covered.swaps_six_easy_s6000",
@@ -162,7 +250,14 @@
 "tokens": 442247,
 "area": "P5",
 "has_3d": false,
-"n_events": 31
+"n_events": 31,
+"first_seen": null,
+"pictures": {
+"perception": 149,
+"manipulator": 26
+},
+"refusals": 0,
+"handovers": 1
 },
 {
 "id": "act_on_state_easy_s0",
@@ -177,7 +272,14 @@
 "tokens": 361819,
 "area": "P2",
 "has_3d": true,
-"n_events": 32
+"n_events": 32,
+"first_seen": null,
+"pictures": {
+"perception": 33,
+"manipulator": 29
+},
+"refusals": 0,
+"handovers": 1
 },
 {
 "id": "behind_occluders_easy_s0",
@@ -192,7 +294,17 @@
 "tokens": 563350,
 "area": "P1",
 "has_3d": true,
-"n_events": 40
+"n_events": 40,
+"first_seen": {
+"who": "manipulator",
+"t": 28.012
+},
+"pictures": {
+"perception": 35,
+"manipulator": 33
+},
+"refusals": 4,
+"handovers": 0
 },
 {
 "id": "catch_toycar_easy_s0",
@@ -207,7 +319,17 @@
 "tokens": 451830,
 "area": "P5",
 "has_3d": true,
-"n_events": 146
+"n_events": 146,
+"first_seen": {
+"who": "perception",
+"t": 22.724
+},
+"pictures": {
+"perception": 227,
+"manipulator": 419
+},
+"refusals": 0,
+"handovers": 0
 },
 {
 "id": "drawer_fetch_easy_s0",
@@ -222,7 +344,17 @@
 "tokens": 1925430,
 "area": "P2",
 "has_3d": false,
-"n_events": 83
+"n_events": 83,
+"first_seen": {
+"who": "manipulator",
+"t": 94.58
+},
+"pictures": {
+"perception": 81,
+"manipulator": 66
+},
+"refusals": 0,
+"handovers": 4
 },
 {
 "id": "drawer_roll_retrieve_easy_s1",
@@ -237,7 +369,17 @@
 "tokens": 510122,
 "area": "P4",
 "has_3d": true,
-"n_events": 30
+"n_events": 30,
+"first_seen": {
+"who": "manipulator",
+"t": 88.764
+},
+"pictures": {
+"perception": 47,
+"manipulator": 30
+},
+"refusals": 1,
+"handovers": 1
 },
 {
 "id": "dump_and_find_easy_s0",
@@ -252,7 +394,17 @@
 "tokens": 1184931,
 "area": "P4",
 "has_3d": true,
-"n_events": 55
+"n_events": 55,
+"first_seen": {
+"who": "perception",
+"t": 39.776
+},
+"pictures": {
+"perception": 66,
+"manipulator": 52
+},
+"refusals": 1,
+"handovers": 2
 },
 {
 "id": "hang_mug_easy_s0",
@@ -267,7 +419,14 @@
 "tokens": 1776541,
 "area": "P3",
 "has_3d": false,
-"n_events": 65
+"n_events": 65,
+"first_seen": null,
+"pictures": {
+"perception": 78,
+"manipulator": 76
+},
+"refusals": 3,
+"handovers": 2
 },
 {
 "id": "in_drawer_pick_easy_s0",
@@ -282,7 +441,17 @@
 "tokens": 1004839,
 "area": "P1",
 "has_3d": true,
-"n_events": 42
+"n_events": 42,
+"first_seen": {
+"who": "manipulator",
+"t": 40.452
+},
+"pictures": {
+"perception": 60,
+"manipulator": 54
+},
+"refusals": 0,
+"handovers": 2
 },
 {
 "id": "lidded_pots_easy_s0",
@@ -297,7 +466,17 @@
 "tokens": 198647,
 "area": "P2",
 "has_3d": true,
-"n_events": 27
+"n_events": 27,
+"first_seen": {
+"who": "manipulator",
+"t": 91.836
+},
+"pictures": {
+"perception": 19,
+"manipulator": 20
+},
+"refusals": 0,
+"handovers": 2
 },
 {
 "id": "match_category_easy_s0",
@@ -312,7 +491,17 @@
 "tokens": 461761,
 "area": "P2",
 "has_3d": true,
-"n_events": 37
+"n_events": 37,
+"first_seen": {
+"who": "manipulator",
+"t": 120.212
+},
+"pictures": {
+"perception": 36,
+"manipulator": 29
+},
+"refusals": 1,
+"handovers": 2
 },
 {
 "id": "pair_matching_easy_s0",
@@ -327,7 +516,17 @@
 "tokens": 1814647,
 "area": "P2",
 "has_3d": false,
-"n_events": 82
+"n_events": 82,
+"first_seen": {
+"who": "manipulator",
+"t": 85.196
+},
+"pictures": {
+"perception": 79,
+"manipulator": 86
+},
+"refusals": 1,
+"handovers": 2
 },
 {
 "id": "pen_into_cup_easy_s0",
@@ -342,7 +541,14 @@
 "tokens": 183610,
 "area": "P3",
 "has_3d": true,
-"n_events": 18
+"n_events": 18,
+"first_seen": null,
+"pictures": {
+"perception": 18,
+"manipulator": 11
+},
+"refusals": 0,
+"handovers": 0
 },
 {
 "id": "place_check_easy_s0",
@@ -357,7 +563,17 @@
 "tokens": 976991,
 "area": "P4",
 "has_3d": true,
-"n_events": 50
+"n_events": 50,
+"first_seen": {
+"who": "perception",
+"t": 0.284
+},
+"pictures": {
+"perception": 53,
+"manipulator": 43
+},
+"refusals": 0,
+"handovers": 3
 },
 {
 "id": "place_in_microwave_easy_s0",
@@ -372,7 +588,14 @@
 "tokens": 415438,
 "area": "P3",
 "has_3d": true,
-"n_events": 33
+"n_events": 33,
+"first_seen": null,
+"pictures": {
+"perception": 22,
+"manipulator": 23
+},
+"refusals": 0,
+"handovers": 2
 },
 {
 "id": "pull_tray_retrieve_easy_s0",
@@ -387,7 +610,14 @@
 "tokens": 301736,
 "area": "P4",
 "has_3d": true,
-"n_events": 22
+"n_events": 22,
+"first_seen": null,
+"pictures": {
+"perception": 22,
+"manipulator": 19
+},
+"refusals": 0,
+"handovers": 0
 },
 {
 "id": "read_label_pick_easy_s0",
@@ -402,7 +632,14 @@
 "tokens": 471881,
 "area": "P1",
 "has_3d": true,
-"n_events": 36
+"n_events": 36,
+"first_seen": null,
+"pictures": {
+"perception": 30,
+"manipulator": 34
+},
+"refusals": 0,
+"handovers": 2
 },
 {
 "id": "shell_game_easy_s0",
@@ -417,7 +654,17 @@
 "tokens": 518272,
 "area": "P5",
 "has_3d": false,
-"n_events": 34
+"n_events": 34,
+"first_seen": {
+"who": "manipulator",
+"t": 0.324
+},
+"pictures": {
+"perception": 133,
+"manipulator": 27
+},
+"refusals": 0,
+"handovers": 4
 },
 {
 "id": "stack_by_size_easy_s0",
@@ -432,7 +679,17 @@
 "tokens": 1079634,
 "area": "P1",
 "has_3d": true,
-"n_events": 54
+"n_events": 54,
+"first_seen": {
+"who": "perception",
+"t": 64.208
+},
+"pictures": {
+"perception": 68,
+"manipulator": 69
+},
+"refusals": 0,
+"handovers": 3
 },
 {
 "id": "turntable_pick_easy_s0",
@@ -447,7 +704,17 @@
 "tokens": 1134633,
 "area": "P5",
 "has_3d": true,
-"n_events": 65
+"n_events": 65,
+"first_seen": {
+"who": "perception",
+"t": 60.432
+},
+"pictures": {
+"perception": 102,
+"manipulator": 65
+},
+"refusals": 0,
+"handovers": 4
 },
 {
 "id": "turntable_shells_easy_s0",
@@ -462,7 +729,17 @@
 "tokens": 1297823,
 "area": "P5",
 "has_3d": true,
-"n_events": 60
+"n_events": 60,
+"first_seen": {
+"who": "manipulator",
+"t": 119.676
+},
+"pictures": {
+"perception": 78,
+"manipulator": 81
+},
+"refusals": 0,
+"handovers": 2
 },
 {
 "id": "wait_until_open_easy_s0",
@@ -477,7 +754,17 @@
 "tokens": 1305351,
 "area": "P5",
 "has_3d": true,
-"n_events": 44
+"n_events": 44,
+"first_seen": {
+"who": "manipulator",
+"t": 0.644
+},
+"pictures": {
+"perception": 132,
+"manipulator": 162
+},
+"refusals": 0,
+"handovers": 1
 },
 {
 "id": "which_cup_full_easy_s3",
@@ -492,6 +779,16 @@
 "tokens": 287244,
 "area": "P1",
 "has_3d": true,
-"n_events": 27
+"n_events": 27,
+"first_seen": {
+"who": "perception",
+"t": 57.396
+},
+"pictures": {
+"perception": 26,
+"manipulator": 19
+},
+"refusals": 2,
+"handovers": 0
 }
 ]

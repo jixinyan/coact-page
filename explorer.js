@@ -94,7 +94,7 @@ export function initExplorer() {
     items = voiceItems(ep);
     const opts = { events: ep.events, owners: ownersOf(ep) };
     if (!s) {
-      s = new Stage(canvas, three, opts);
+      s = new Stage(canvas, three, { ...opts, maxDpr: 1.5 });
       s.controls.enabled = true;
       s.controls.addEventListener("start", () => { tween = null; $$(".views button", view).forEach((o) => o.setAttribute("aria-pressed", "false")); });
       const [e0, g0] = VIEWS.wide;

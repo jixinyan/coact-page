@@ -7,8 +7,12 @@
 <meta name="description" content="CoAct runs a perception agent and a manipulation agent at once on one two-armed robot. They share what they measure, trade arms, and a motion that would hit the other arm is refused.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="media/hero.jpg">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" crossorigin>
+<link rel="preload" as="fetch" href="media/3d/which_cup_full_easy_s3_coact/scene.glb" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -21,7 +25,7 @@
 <nav class="bar" aria-label="Sections">
   <a class="mark" href="#top"><span class="dots" aria-hidden="true"><i class="p"></i><i class="m"></i></span>CoAct</a>
   <div class="links">
-    <a href="#still">Roles</a>
+    <a href="#roles">Roles</a>
     <a href="#play">Play</a>
     <a href="#method">Method</a>
     <a href="#results">Results</a>
@@ -33,7 +37,8 @@
 
 <header class="hero" id="top">
   <canvas id="hero-canvas" aria-hidden="true"></canvas>
-  <img class="poster" src="media/hero.jpg" alt="" aria-hidden="true">
+  <img class="poster" src="media/hero.jpg" alt="" aria-hidden="true" fetchpriority="high">
+  <video class="fallback" data-src="media/hero.mp4" muted loop playsinline hidden aria-hidden="true"></video>
   <div class="hero-in">
     <h1>CoAct</h1>
     <p class="sub">Two coding agents share one two-armed robot. One looks while the other acts, and the arms change hands as the task needs them.</p>
@@ -42,36 +47,44 @@
   </div>
   <div class="ticker" id="hero-ticker"></div>
   <div class="loading" id="hero-loading" role="status" aria-label="Loading the 3D episode"><span></span></div>
-  <p class="credit">A real episode on DAPM-Bench, replayed from the simulator's log</p>
+  <p class="credit"><span class="drag">Drag to turn the scene</span>A real episode on DAPM-Bench, replayed from the simulator's log</p>
 </header>
 
 <main>
-<section class="band dark" id="still">
+<section class="band dark" id="roles">
   <div class="wrap">
     <div class="head">
-      <h2>Whoever is free goes to look</h2>
-      <p class="lede">The agents start with roles: the Perception agent to look, the Manipulation agent to act. The board does the
-        rest. An agent with a free arm and a missing fact goes to look, and the arms go to whoever needs them. Pick any episode
-        to see who held each arm, who moved it, and who took each picture.</p>
+      <h2 data-reveal>Whoever is free goes to look</h2>
+      <p class="lede" data-reveal>The agents start with roles: the Perception agent to look, the Manipulation agent to act. The
+        board does the rest. An agent with a free arm and a missing fact goes to look, and the arms go to whoever needs them.</p>
     </div>
-    <figure class="ribbon" id="still-fig">
-      <div class="fig-top">
-        <label class="pick-label">Task <select id="still-pick" aria-label="Task"></select></label>
-        <p class="read" id="still-read" aria-live="polite"></p>
+    <div class="roles">
+      <figure class="who-first" id="roles-fig">
+        <h3>Who saw the hidden information first</h3>
+        <p class="fig-sub">In <b id="units-total">19</b> tasks, what the robot needed was out of view at the start. Each square is one
+          of them, coloured by the agent that saw it first. Point at a square to read the task; click it to watch.</p>
+        <div class="units" id="units"></div>
+      </figure>
+      <div class="roles-side" id="roles-side">
+        <figure class="split">
+          <h3>Who took the pictures</h3>
+          <div class="segbar" id="pics"></div>
+          <p class="seglegend" id="pics-legend"></p>
+        </figure>
+        <div class="tiles">
+          <div class="tile"><b id="tile-hand" data-count="2">2</b><span>times an arm changed hands in an episode (the median)</span></div>
+          <div class="tile no"><b id="tile-refused" data-count="16">16</b><span>motions the check refused before they started, in
+            <span id="tile-refused-eps">9</span> of 33 episodes</span></div>
+        </div>
       </div>
-      <div class="fig-body" id="still-body"></div>
-      <figcaption>Bars: an arm moving; the line under them: who held it. Ticks: a picture taken, tall and bright when it showed
-        the hidden information. Red: a motion refused. Colour is the agent. Point at the chart to read who held what and the last
-        line on the board.</figcaption>
-    </figure>
-    <div class="stats" id="still-stats"></div>
+    </div>
   </div>
 </section>
 
 <section class="band play" id="play">
   <div class="wrap">
     <div class="head">
-      <h2>Take the Perception agent's seat</h2>
+      <h2 data-reveal>Take the Perception agent's seat</h2>
       <p class="lede">One of the three cups holds a toy car, and that cup has to go on the coaster. You hold the right arm. The
         Manipulation agent holds the left and starts the moment you press Start. Look into the cups, share which one, and keep
         your arm out of its way. The clock runs at twice real time and does not wait while you think.</p>
@@ -121,7 +134,7 @@
 <section class="band light" id="method">
   <div class="wrap">
     <div class="head">
-      <h2>Four rules on one board</h2>
+      <h2 data-reveal>Four rules on one board</h2>
       <p class="lede">Each agent is a coding agent: it writes Python against the robot's interface and runs it on the arms it
         holds. A shared board connects the two. Try the rules.</p>
     </div>
@@ -180,26 +193,32 @@
 <section class="band dark" id="results">
   <div class="wrap">
     <div class="head">
-      <h2>Results</h2>
+      <h2 data-reveal>Results</h2>
       <p class="lede">CoAct on DAPM-Bench: 33 tasks, the easy tier, one seed each. A success counts as informed when a picture an
         agent asked for showed the hidden information before it.</p>
     </div>
-    <div class="stats" id="res-totals"></div>
-    <figure class="dumb">
-      <div class="fig-top">
-        <p class="key"><span class="m">The Manipulation agent first saw the hidden information</span><span class="p">The Perception agent did</span><span class="done">Done</span></p>
+    <div class="res-dapm" id="res-dapm">
+      <div class="kpis">
+        <div class="kpi"><b><span id="k-solved" data-count="26">26</span><small>/<span id="k-total">33</span></small></b><span>tasks solved</span></div>
+        <div class="kpi"><b id="k-informed" data-count="22">22</b><span>successes informed by a picture an agent asked for</span></div>
+        <div class="kpi"><b id="k-guessed" data-count="0">0</b><span>successes by a guess; <span id="k-na">4</span> more where the check does not apply</span></div>
       </div>
-      <div id="res-chart" class="chart timeline"></div>
-      <figcaption>Every task, by area, in simulated seconds from the start. The coloured stretch runs from the first picture that
-        showed the hidden information to the end of the task. Click a task to open its episode in 3D.</figcaption>
-    </figure>
-    <div class="aa">
-      <h3>ActiveArena</h3>
-      <p>The 35 tasks of ActiveArena on the Astribot S1, by category, beside the published policies. Not a like-for-like
+      <figure class="areas-fig">
+        <figcaption class="top">Every task, by area. <span class="okk">✓ solved</span> <span class="nok">✕ failed</span>. Point at a task to
+          read it; click to watch it in 3D.</figcaption>
+        <div class="areas-chart" id="areas-chart"></div>
+      </figure>
+    </div>
+    <div class="aa" id="aa-fig">
+      <h3 data-reveal>ActiveArena</h3>
+      <p>The 35 tasks of ActiveArena on the Astribot S1, by category, beside a published policy of your choice. Not a like-for-like
         comparison: our runs are three seeds per task against fifty, and a zero-shot agent with tools against policies trained on
         demonstrations of each task.</p>
-      <div class="tablewrap"><table id="aa-table"></table></div>
-      <p class="fine" id="aa-cats"></p>
+      <div class="aa-top"><span class="lbl">Compare with</span><div class="seg" id="aa-pick" role="group" aria-label="Published policy"></div></div>
+      <p class="aa-legend" id="aa-legend"></p>
+      <div class="aa-chart" id="aa-chart"></div>
+      <p class="fine">Success rate in percent. SS single-object search, SL single-object loop, ML multi-object loop, MD
+        multi-object decision, IA interactive information acquisition. Published numbers: the ActiveArena paper, Table 2.</p>
     </div>
   </div>
 </section>
@@ -207,7 +226,7 @@
 <section class="band dark deep" id="episodes">
   <div class="wrap wide">
     <div class="head">
-      <h2>Every episode, in 3D</h2>
+      <h2 data-reveal>Every episode, in 3D</h2>
       <p class="lede">CoAct's episodes, replayed from the simulator's state log. Pick one, drag to turn it, scrub the timeline,
         or click a line of either agent to jump there. A bright band on the timeline marks a picture that showed the hidden
         information.</p>
@@ -249,7 +268,7 @@
 <section class="band dark" id="bench">
   <div class="wrap">
     <div class="head">
-      <h2>Where CoAct was tested</h2>
+      <h2 data-reveal>Where CoAct was tested</h2>
       <p class="lede">DAPM-Bench is our benchmark for active perception with manipulation, on RoboTwin 2.0: in every task the robot
         must act to get the information it then uses. A generator makes new instances from templates and releases one only after
         a scripted oracle solves it.</p>
@@ -263,7 +282,7 @@
 <section class="band dark" id="code">
   <div class="wrap">
     <div class="head">
-      <h2>Code</h2>
+      <h2 data-reveal>Code</h2>
       <p class="lede">Two repositories, released together. Any program that connects to the episode server can be evaluated on
         DAPM-Bench with one command.</p>
     </div>

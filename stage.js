@@ -60,7 +60,7 @@ export class Stage {
     this.t = 0;
 
     const r = (this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" }));
-    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, opts.maxDpr ?? 1.5));
     r.outputColorSpace = THREE.SRGBColorSpace;
     r.toneMapping = THREE.ACESFilmicToneMapping;
     r.toneMappingExposure = 1.05;
@@ -76,7 +76,7 @@ export class Stage {
     const key = new THREE.DirectionalLight(0xfff3e4, 2.4);
     key.position.set(1.6, 3.2, 1.4);
     key.castShadow = true;
-    key.shadow.mapSize.set(2048, 2048);
+    key.shadow.mapSize.set(opts.shadow ?? 1024, opts.shadow ?? 1024);
     Object.assign(key.shadow.camera, { left: -1.6, right: 1.6, top: 1.6, bottom: -1.6, near: 0.5, far: 8 });
     key.shadow.bias = -0.0004;
     key.shadow.normalBias = 0.02;

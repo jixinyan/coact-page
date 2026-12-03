@@ -1,5 +1,6 @@
 // DAPM-Bench, where CoAct was evaluated: its five areas, each with a scripted oracle's run, and the task library.
 import { $, $$, esc, human, reduce, getJSON } from "./common.js";
+import { onVisible } from "./motion.js";
 
 const AREAS = {
   P1: { name: "Perceive to act", text: "The answer is out of view at the start: look from somewhere else first, inside, around or closer.", task: "read_label_pick" },
@@ -26,7 +27,7 @@ export function initBench() {
       $$("button", tabs).forEach((o) => o.setAttribute("aria-selected", String(o === b)));
       show(b.dataset.a);
     });
-    show("P1");
+    onVisible(view, () => show($("[aria-selected=\"true\"]", tabs)?.dataset.a || "P1"), "0px 0px 400px 0px");   // no video until the section is near
     const released = r1.filter((m) => m.included).length;
     const templates = new Set(r1.map((m) => m.task.split(".")[0])).size;
     $("#bench-facts").innerHTML = [
