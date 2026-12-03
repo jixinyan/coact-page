@@ -13,23 +13,25 @@ const ARMS = {
   right: ["fr_base_link", "fr_link1", "fr_link2", "fr_link3", "fr_link4", "fr_link5", "fr_link6", "fr_link7", "fr_link8", "right_camera"],
 };
 
-// fetch a binary file, reporting progress when the server gives its length
+// fetch a binary file, reporting progress when the server gives its length. A server that compresses the file
+// (GitHub Pages does) gives the compressed length, while the stream yields the uncompressed bytes: the progress
+// is then only an estimate, and the chunks are kept whole until the end.
 async function fetchBytes(url, onProgress = () => {}) {
   const r = await fetch(url);
   if (!r.ok) throw new Error(`${url}: ${r.status}`);
   const total = +r.headers.get("content-length") || 0;
   if (!r.body || !total) return r.arrayBuffer();
-  const reader = r.body.getReader(), out = new Uint8Array(total);
+  const reader = r.body.getReader(), chunks = [];
   let got = 0;
   for (;;) {
     const { done, value } = await reader.read();
     if (done) break;
-    if (got + value.length > total) return new Blob([out.subarray(0, got), value]).arrayBuffer();   // compressed length
-    out.set(value, got);
+    chunks.push(value);
     got += value.length;
-    onProgress(got / total);
+    onProgress(Math.min(0.99, got / total));
   }
-  return out.buffer.slice(0, got);
+  onProgress(1);
+  return new Blob(chunks).arrayBuffer();
 }
 
 // an episode exported by coact_bench/tools/export_scene.py: scene.json, track.bin (int16) and scene.glb
