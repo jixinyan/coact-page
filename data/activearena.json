@@ -1,0 +1,98 @@
+{
+ "note": "ActiveArena (Astribot S1), all 35 tasks. CoAct: 3 seeds per task. Published rows: the ActiveArena paper's Table 2, ID column, 50 seeds per task.",
+ "categories": [
+  {
+   "id": "SS",
+   "name": "Single-object search",
+   "tasks": 5
+  },
+  {
+   "id": "SL",
+   "name": "Single-object loop",
+   "tasks": 16
+  },
+  {
+   "id": "ML",
+   "name": "Multi-object loop",
+   "tasks": 6
+  },
+  {
+   "id": "MD",
+   "name": "Multi-object decision",
+   "tasks": 3
+  },
+  {
+   "id": "IA",
+   "name": "Interactive information acquisition",
+   "tasks": 5
+  }
+ ],
+ "methods": [
+  {
+   "name": "CoAct",
+   "kind": "ours",
+   "seeds": 3,
+   "rates": {
+    "SS": 93.3,
+    "SL": 75.0,
+    "ML": 44.4,
+    "MD": 77.8,
+    "IA": 73.3
+   },
+   "average": 72.4,
+   "runs": "76/105"
+  },
+  {
+   "name": "ActiveArena-OFT",
+   "kind": "published",
+   "seeds": 50,
+   "rates": {
+    "SS": 80.4,
+    "SL": 74.5,
+    "ML": 53.33,
+    "MD": 44.0,
+    "IA": 31.6
+   },
+   "average": 62.97
+  },
+  {
+   "name": "ActiveArena-Plan",
+   "kind": "published",
+   "seeds": 50,
+   "rates": {
+    "SS": 79.2,
+    "SL": 73.38,
+    "ML": 49.67,
+    "MD": 42.0,
+    "IA": 28.0
+   },
+   "average": 60.97
+  },
+  {
+   "name": "MemER",
+   "kind": "published",
+   "seeds": 50,
+   "rates": {
+    "SS": 81.2,
+    "SL": 33.88,
+    "ML": 18.33,
+    "MD": 40.0,
+    "IA": 11.6
+   },
+   "average": 35.31
+  },
+  {
+   "name": "π0.5",
+   "kind": "published",
+   "seeds": 50,
+   "rates": {
+    "SS": 41.2,
+    "SL": 22.38,
+    "ML": 1.67,
+    "MD": 2.67,
+    "IA": 1.6
+   },
+   "average": 16.86
+  }
+ ]
+}

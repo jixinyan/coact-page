@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoAct: two agents, one robot</title>
+<meta name="description" content="CoAct runs a perception agent and a manipulation agent at once on one two-armed robot. They share what they measure, trade arms, and a motion that would hit the other arm is refused.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<nav class="bar" aria-label="Sections">
+  <a class="mark" href="#top"><span class="dots" aria-hidden="true"><i class="p"></i><i class="m"></i></span>CoAct</a>
+  <div class="links">
+    <a href="#still">Roles</a>
+    <a href="#play">Play</a>
+    <a href="#method">Method</a>
+    <a href="#results">Results</a>
+    <a href="#episodes">Episodes</a>
+    <a href="#bench">Benchmark</a>
+    <a href="#code">Code</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <img class="poster" src="media/hero.jpg" alt="" aria-hidden="true">
+  <div class="hero-in">
+    <h1>CoAct</h1>
+    <p class="sub">Two coding agents share one two-armed robot. One looks while the other acts, and the arms change hands as the task needs them.</p>
+    <p class="legend"><span class="who m">Manipulation agent</span><span class="who p">Perception agent</span><span class="aside">Each arm takes the colour of the agent holding it.</span></p>
+    <div class="ctas"><a class="btn primary" href="#play">Take the Perception agent's seat</a><a class="btn" href="#episodes">Open an episode in 3D</a></div>
+  </div>
+  <div class="ticker" id="hero-ticker"></div>
+  <div class="loading" id="hero-loading" role="status" aria-label="Loading the 3D episode"><span></span></div>
+  <p class="credit">A real episode on DAPM-Bench, replayed from the simulator's log</p>
+</header>
+
+<main>
+<section class="band dark" id="still">
+  <div class="wrap">
+    <div class="head">
+      <h2>Whoever is free goes to look</h2>
+      <p class="lede">The agents start with roles: the Perception agent to look, the Manipulation agent to act. The board does the
+        rest. An agent with a free arm and a missing fact goes to look, and the arms go to whoever needs them. Pick any episode
+        to see who held each arm, who moved it, and who took each picture.</p>
+    </div>
+    <figure class="ribbon" id="still-fig">
+      <div class="fig-top">
+        <label class="pick-label">Task <select id="still-pick" aria-label="Task"></select></label>
+        <p class="read" id="still-read" aria-live="polite"></p>
+      </div>
+      <div class="fig-body" id="still-body"></div>
+      <figcaption>Bars: an arm moving; the line under them: who held it. Ticks: a picture taken, tall and bright when it showed
+        the hidden information. Red: a motion refused. Colour is the agent. Point at the chart to read who held what and the last
+        line on the board.</figcaption>
+    </figure>
+    <div class="stats" id="still-stats"></div>
+  </div>
+</section>
+
+<section class="band play" id="play">
+  <div class="wrap">
+    <div class="head">
+      <h2>Take the Perception agent's seat</h2>
+      <p class="lede">One of the three cups holds a toy car, and that cup has to go on the coaster. You hold the right arm. The
+        Manipulation agent holds the left and starts the moment you press Start. Look into the cups, share which one, and keep
+        your arm out of its way. The clock runs at twice real time and does not wait while you think.</p>
+    </div>
+    <div class="game" id="play-game">
+      <div class="game-bar">
+        <button class="btn primary" id="play-start">Start</button>
+        <span class="clock">Simulated time <b>0.0 s</b></span>
+      </div>
+      <div class="cams">
+        <div class="headcam" id="play-head">
+          <img src="media/look/head.jpg" alt="The head camera: three blue cups in a row and a round coaster in front of them" width="640" height="480">
+          <span class="tag">Head camera</span>
+          <button class="cup" data-cup="left" style="left:23%;top:53%" disabled><span>Look into it</span></button>
+          <button class="cup" data-cup="middle" style="left:55.5%;top:52.5%" disabled><span>Look into it</span></button>
+          <button class="cup" data-cup="right" style="left:85%;top:51%" disabled><span>Look into it</span></button>
+          <i class="ret m" aria-hidden="true"><b>left</b></i><i class="ret p" aria-hidden="true"><b>you</b></i><i class="refuse" aria-hidden="true"></i>
+        </div>
+        <div class="below">
+          <div class="wristcam shut" id="play-wrist" aria-live="polite">
+            <p class="closed">Your wrist camera sees nothing useful yet. Click a cup to move your arm over it and look in.</p>
+            <img alt="" hidden>
+            <span class="tag">Your wrist camera (right arm)</span>
+            <div class="iris"></div>
+          </div>
+          <div class="you">
+            <h3>Your moves</h3>
+            <p class="hint">Click a cup in the head camera to look into it.</p>
+            <p class="row"><span>Share the cup with the car</span></p>
+            <p class="row"><button data-share="left" disabled>Left</button><button data-share="middle" disabled>Middle</button><button data-share="right" disabled>Right</button></p>
+            <p class="row"><button id="play-home" disabled>Move your arm home</button></p>
+          </div>
+        </div>
+      </div>
+      <div class="side">
+        <div class="partner"><h3>The Manipulation agent's code, now</h3><div id="play-partner" class="code"></div></div>
+        <div class="boardwrap"><h3>The board</h3><div class="board" id="play-board" aria-live="polite"></div></div>
+      </div>
+      <div class="result" id="play-result" hidden></div>
+    </div>
+    <p class="fine">A sketch of one real episode (which_cup_full, seed 3). The pictures are the ones the agents took. Until it waits
+      for the cup, the Manipulation agent does and says what it did then, at the same times; your moves take about as long as the
+      real ones did.</p>
+  </div>
+</section>
+
+<section class="band light" id="method">
+  <div class="wrap">
+    <div class="head">
+      <h2>Four rules on one board</h2>
+      <p class="lede">Each agent is a coding agent: it writes Python against the robot's interface and runs it on the arms it
+        holds. A shared board connects the two. Try the rules.</p>
+    </div>
+    <div class="rules">
+      <article class="rule">
+        <h3>Both act from the first second</h3>
+        <p>The Manipulation agent starts with the left arm and the Perception agent with the right. Neither waits for the other.
+          In the episode you just played, both had sent a plan by 10.2 s, and they split the cups between them.</p>
+        <div class="first">
+          <p class="p"><b>Perception agent, 10.23 s</b>I will inspect cups from above with right wrist to locate car; please measure coaster and left cup meanwhile.</p>
+          <p class="m"><b>Manipulation agent, 10.24 s</b>I will inspect left cup from above with left wrist; please inspect middle and right cup and coaster. Identify car inside.</p>
+        </div>
+      </article>
+      <article class="rule toy" id="toy-share">
+        <h3>What one measures, both know</h3>
+        <p>Every measurement goes to the board as a fact: where, how big, how precise, by whom, when. An agent can wait inside its
+          own code for the fact it needs.</p>
+        <div class="agents">
+          <div class="agent p"><b>Perception agent</b><pre></pre></div>
+          <div class="lane" aria-live="polite"></div>
+          <div class="agent m"><b>Manipulation agent</b><pre></pre></div>
+        </div>
+        <button class="btn">Run the measurement</button>
+      </article>
+      <article class="rule toy" id="toy-arms">
+        <h3>Arms change hands</h3>
+        <p>An agent gives, claims or releases an arm. Drag an arm to the other agent to give it. Click an arm to mark it working
+          or idle, then claim it from the other side: an arm idle and empty for 20 s goes without asking.</p>
+        <div class="cols">
+          <div class="col p"><b>Perception agent</b><div class="slots"></div>
+            <div class="acts"><button data-claim="perception">claim</button><button data-give="perception">give</button></div></div>
+          <div class="col m"><b>Manipulation agent</b><div class="slots"></div>
+            <div class="acts"><button data-claim="manipulator">claim</button><button data-give="manipulator">give</button></div></div>
+        </div>
+        <div class="log" aria-live="polite"></div>
+      </article>
+      <article class="rule toy" id="toy-guard">
+        <h3>No arm moves into the other</h3>
+        <p>Every motion is checked before it starts. One that would bring the arms closer than 12 cm is refused, and both agents
+          are told why. Drag a wrist across the table.</p>
+        <svg class="plan" role="img" aria-label="The table from above with both wrists; drag a wrist to move it"></svg>
+        <p class="read" aria-live="polite">The rings are 6 cm around each wrist: when they touch, the wrists are 12 cm apart.</p>
+        <p class="fine">The which_cup_full table from above, to scale. The real check tests every link of both arms along the whole
+          motion, not only the wrists.</p>
+      </article>
+    </div>
+    <div class="cells">
+      <figure class="cell m"><figcaption>The Manipulation agent's sixth cell</figcaption><pre id="cell-m"></pre></figure>
+      <figure class="cell p"><figcaption>The Perception agent's third cell</figcaption><pre id="cell-p"></pre></figure>
+      <p class="fine">Verbatim from the episode, one statement per line. <code>say</code>, <code>inbox</code>, <code>wait_inbox</code>
+        and <code>shared</code> are the board; <code>robot</code> is the robot's interface.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="results">
+  <div class="wrap">
+    <div class="head">
+      <h2>Results</h2>
+      <p class="lede">CoAct on DAPM-Bench: 33 tasks, the easy tier, one seed each. A success counts as informed when a picture an
+        agent asked for showed the hidden information before it.</p>
+    </div>
+    <div class="stats" id="res-totals"></div>
+    <figure class="dumb">
+      <div class="fig-top">
+        <p class="key"><span class="m">The Manipulation agent first saw the hidden information</span><span class="p">The Perception agent did</span><span class="done">Done</span></p>
+      </div>
+      <div id="res-chart" class="chart timeline"></div>
+      <figcaption>Every task, by area, in simulated seconds from the start. The coloured stretch runs from the first picture that
+        showed the hidden information to the end of the task. Click a task to open its episode in 3D.</figcaption>
+    </figure>
+    <div class="aa">
+      <h3>ActiveArena</h3>
+      <p>The 35 tasks of ActiveArena on the Astribot S1, by category, beside the published policies. Not a like-for-like
+        comparison: our runs are three seeds per task against fifty, and a zero-shot agent with tools against policies trained on
+        demonstrations of each task.</p>
+      <div class="tablewrap"><table id="aa-table"></table></div>
+      <p class="fine" id="aa-cats"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band dark deep" id="episodes">
+  <div class="wrap wide">
+    <div class="head">
+      <h2>Every episode, in 3D</h2>
+      <p class="lede">CoAct's episodes, replayed from the simulator's state log. Pick one, drag to turn it, scrub the timeline,
+        or click a line of either agent to jump there. A bright band on the timeline marks a picture that showed the hidden
+        information.</p>
+    </div>
+    <div class="explorer">
+      <div class="pick" id="ex-pick" aria-label="Episodes"></div>
+      <div class="stagecol">
+        <div class="viewport" id="ex-view">
+          <canvas id="ex-canvas" aria-label="The episode in 3D; drag to turn, scroll to zoom"></canvas>
+          <div class="tags" id="ex-tags" aria-hidden="true"></div>
+          <div class="loading" id="ex-loading" hidden><span></span></div>
+          <div class="views" role="group" aria-label="Camera">
+            <button data-view="wide" aria-pressed="true">Wide</button>
+            <button data-view="table" aria-pressed="false">Over the table</button>
+            <button data-view="side" aria-pressed="false">From the side</button>
+          </div>
+          <div class="toggles" role="group" aria-label="Show">
+            <button data-show="facts" aria-pressed="true">Measurements</button>
+            <button data-show="gaze" aria-pressed="true">Camera views</button>
+          </div>
+        </div>
+        <div class="transport">
+          <button id="ex-play" aria-label="Play">Play</button>
+          <button id="ex-speed" aria-label="Playback speed">2×</button>
+          <div class="track" id="ex-track" role="slider" aria-label="Episode time" tabindex="0" aria-valuemin="0"><div class="fill"></div></div>
+          <span class="clock" id="ex-clock">0.0 s</span>
+        </div>
+        <div class="info" id="ex-info"></div>
+      </div>
+      <div class="voices">
+        <div class="voice m"><h3>Manipulation agent</h3><div class="log" id="log-manipulator"></div></div>
+        <div class="voice p"><h3>Perception agent</h3><div class="log" id="log-perception"></div></div>
+      </div>
+    </div>
+    <div class="seen"><h3>What the agents looked at</h3><div class="seen-row" id="ex-seen"></div></div>
+  </div>
+</section>
+
+<section class="band dark" id="bench">
+  <div class="wrap">
+    <div class="head">
+      <h2>Where CoAct was tested</h2>
+      <p class="lede">DAPM-Bench is our benchmark for active perception with manipulation, on RoboTwin 2.0: in every task the robot
+        must act to get the information it then uses. A generator makes new instances from templates and releases one only after
+        a scripted oracle solves it.</p>
+    </div>
+    <div class="areas" id="areas" role="tablist" aria-label="The five areas"></div>
+    <div class="area-view" id="area-view"></div>
+    <div class="stats small" id="bench-facts"></div>
+  </div>
+</section>
+
+<section class="band dark" id="code">
+  <div class="wrap">
+    <div class="head">
+      <h2>Code</h2>
+      <p class="lede">Two repositories, released together. Any program that connects to the episode server can be evaluated on
+        DAPM-Bench with one command.</p>
+    </div>
+    <div class="repos">
+      <div class="repo"><span class="dots" aria-hidden="true"><i class="p"></i><i class="m"></i></span><h3>CoAct</h3>
+        <p>The two-agent method: the board, arm ownership, the motion check, the role prompts. Runs on DAPM-Bench and on
+          ActiveArena. Built on HexaShell.</p></div>
+      <div class="repo"><h3>DAPM-Bench</h3><p>The tasks, the template generator and its validation, the evaluator, and a client for
+        any agent. Built on RoboTwin 2.0.</p></div>
+    </div>
+    <div class="copy">
+      <pre id="cmd">python experiments/compare.py --methods custom --tasks demo --tiers easy hard \
+    --seeds-per 3 --out results/my_agent \
+    --agent-cmd "python my_agent.py --socket {socket} --task {task} --seed {seed} --out {out}"</pre>
+      <button id="copy">Copy</button>
+    </div>
+    <p class="fine">The public repositories are being prepared.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Every picture and every 3D replay on this page comes from a real episode in simulation: RoboTwin 2.0 on SAPIEN 3.
+    CoAct's agents run on HexaShell.</div>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
