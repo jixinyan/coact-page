@@ -36,18 +36,32 @@
 </nav>
 
 <header class="hero" id="top">
-  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <canvas id="hero-canvas" aria-label="A real episode in 3D: drag to turn it, point at an arm to see who holds it"></canvas>
   <img class="poster" src="media/hero.jpg" alt="" aria-hidden="true" fetchpriority="high">
   <video class="fallback" data-src="media/hero.mp4" muted loop playsinline hidden aria-hidden="true"></video>
   <div class="hero-in">
     <h1>CoAct</h1>
     <p class="sub">Two coding agents share one two-armed robot. One looks while the other acts, and the arms change hands as the task needs them.</p>
     <p class="legend"><span class="who m">Manipulation agent</span><span class="who p">Perception agent</span><span class="aside">Each arm takes the colour of the agent holding it.</span></p>
-    <div class="ctas"><a class="btn primary" href="#play">Take the Perception agent's seat</a><a class="btn" href="#episodes">Open an episode in 3D</a></div>
+    <div class="ctas">
+      <a class="btn primary" href="https://github.com/jixinyan/coact"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Code</a>
+      <a class="btn" href="https://github.com/jixinyan/dapm-bench"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>DAPM-Bench</a>
+      <a class="btn ghost" href="#play">Take the Perception agent's seat</a>
+    </div>
   </div>
-  <div class="ticker" id="hero-ticker"></div>
+  <div class="hero-ui">
+    <div class="ticker" id="hero-ticker" aria-live="polite"></div>
+    <p class="htask" id="hero-task"></p>
+    <div class="eps" id="hero-eps" role="group" aria-label="Show another task"></div>
+    <div class="htrans">
+      <button class="playb" id="hero-play" aria-label="Pause"></button>
+      <div class="track" id="hero-track" role="slider" aria-label="Episode time" tabindex="0" aria-valuemin="0"><div class="fill"></div></div>
+      <span class="clock" id="hero-clock">0 s</span>
+    </div>
+  </div>
+  <div class="armtag" id="hero-arm" aria-live="polite"></div>
   <div class="loading" id="hero-loading" role="status" aria-label="Loading the 3D episode"><span></span></div>
-  <p class="credit"><span class="drag">Drag to turn the scene</span>A real episode on DAPM-Bench, replayed from the simulator's log</p>
+  <p class="credit"><span class="drag">Drag to turn · point at an arm · scrub the timeline</span></p>
 </header>
 
 <main>
@@ -287,11 +301,11 @@
         DAPM-Bench with one command.</p>
     </div>
     <div class="repos">
-      <div class="repo"><span class="dots" aria-hidden="true"><i class="p"></i><i class="m"></i></span><h3>CoAct</h3>
+      <a class="repo" href="https://github.com/jixinyan/coact"><span class="dots" aria-hidden="true"><i class="p"></i><i class="m"></i></span><h3>CoAct</h3>
         <p>The two-agent method: the board, arm ownership, the motion check, the role prompts. Runs on DAPM-Bench and on
-          ActiveArena.</p></div>
-      <div class="repo"><h3>DAPM-Bench</h3><p>The tasks, the template generator and its validation, the evaluator, and a client for
-        any agent. Built on RoboTwin 2.0.</p></div>
+          ActiveArena.</p><span class="url">github.com/jixinyan/coact</span></a>
+      <a class="repo" href="https://github.com/jixinyan/dapm-bench"><h3>DAPM-Bench</h3><p>The tasks, the template generator and its validation, the evaluator, and a client for
+        any agent. Built on RoboTwin 2.0.</p><span class="url">github.com/jixinyan/dapm-bench</span></a>
     </div>
     <div class="copy">
       <pre id="cmd">python experiments/compare.py --methods custom --tasks demo --tiers easy hard \
@@ -299,7 +313,6 @@
     --agent-cmd "python my_agent.py --socket {socket} --task {task} --seed {seed} --out {out}"</pre>
       <button id="copy">Copy</button>
     </div>
-    <p class="fine">The public repositories are being prepared.</p>
   </div>
 </section>
 </main>

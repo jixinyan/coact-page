@@ -181,6 +181,7 @@ export class Stage {
 
     // the arms' materials, to tint
     this.arms = {};
+    this.armMeshes = [];
     for (const [arm, names] of Object.entries(ARMS)) {
       this.arms[arm] = [];
       for (const n of names) {
@@ -189,6 +190,8 @@ export class Stage {
         b.group.traverse((o) => {
           if (!o.isMesh) return;
           o.material = o.material.clone();
+          o.userData.arm = arm;
+          this.armMeshes.push(o);
           this._own.push({ material: o.material });
           this.arms[arm].push({ mat: o.material, base: o.material.color.clone() });
         });
@@ -292,7 +295,7 @@ export class Stage {
       const col = new THREE.Color(AGENT[who] ?? 0xffffff);
       for (const { mat, base } of this.arms[arm]) {
         mat.color.copy(base).lerp(col, 0.62);
-        if (mat.emissive) { mat.emissive.copy(col); mat.emissiveIntensity = 0.16; }
+        if (mat.emissive) { mat.emissive.copy(col); mat.emissiveIntensity = this.lit === arm ? 0.6 : 0.16; }
       }
       if (this.gaze[arm]) this.gaze[arm].material.color.set(col);
     }
@@ -315,6 +318,21 @@ export class Stage {
   }
 
   showFacts(on) { this.factsOn = on; this.setTime(this.t); }
+
+  // which arm is under a point of the canvas (normalized device coordinates), or null
+  pickArm(x, y) {
+    this._ray ||= new THREE.Raycaster();
+    this._ray.setFromCamera(new THREE.Vector2(x, y), this.camera);
+    const hit = this._ray.intersectObjects(this.armMeshes, false)[0];
+    return hit ? hit.object.userData.arm : null;
+  }
+
+  // make one arm glow (or none)
+  highlight(arm) {
+    if (this.lit === arm) return;
+    this.lit = arm;
+    for (const a of ["left", "right"]) for (const { mat } of this.arms[a] || []) if (mat.emissive) mat.emissiveIntensity = a === arm ? 0.6 : 0.16;
+  }
 
   showGaze(on) { this.gazeOn = on; for (const c of Object.values(this.gaze)) c.visible = on; }
 
