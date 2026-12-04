@@ -579,3 +579,10 @@ figcaption.top { margin: 0 0 18px; }
   .hero-ui { order: 3; position: relative; right: auto; bottom: auto; width: auto; padding: 12px var(--pad) 0; }
   .ticker { min-height: 0; }
 }
+
+/* teaser */
+.teaser-fig { margin: clamp(36px, 5vw, 64px) 0 0; }
+.teaser-fig video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 18px; background: var(--stage);
+  border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0, 0, 0, .35); }
+.teaser-fig video.tall { aspect-ratio: 9 / 16; max-height: 86svh; width: auto; max-width: 100%; margin: 0 auto; }
+.teaser-fig figcaption { margin-top: 14px; }

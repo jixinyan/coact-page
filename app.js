@@ -8,6 +8,7 @@ import { initResults } from "./results.js";
 import { initExplorer } from "./explorer.js";
 import { initBench } from "./bench.js";
 import { initReveals } from "./motion.js";
+import { initTeaser } from "./teaser.js";
 
 const nav = $("nav.bar");
 const links = $$("nav.bar .links a");
@@ -20,6 +21,7 @@ for (const a of links) { const s = $(a.getAttribute("href")); if (s) obs.observe
 const run = (name, f) => { try { const r = f(); if (r?.catch) r.catch((e) => console.warn(name, e)); return r; } catch (e) { console.warn(name, e); } };
 run("reveals", initReveals);
 run("hero", initHero);
+run("teaser", initTeaser);
 const openEpisode = run("explorer", initExplorer) || (() => {});
 run("roles", () => initRoles((id) => openEpisode(id)));
 run("play", initPlay);
